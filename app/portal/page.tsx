@@ -138,12 +138,16 @@ export default function PortalLoginPage() {
               </label>
               <input
                 id="pin"
-                type="password"
+                name="student_pin"
+                type="text"
                 inputMode="numeric"
+                autoComplete="one-time-code"
+                spellCheck={false}
                 required
                 maxLength={4}
                 value={formData.pin}
                 onChange={(e) => setFormData(prev => ({ ...prev, pin: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
+                style={{ WebkitTextSecurity: 'disc' } as React.CSSProperties}
                 className="w-full px-4 py-3 min-h-[48px] rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#5b21b6]/20 focus:border-[#5b21b6] transition-all text-base sm:text-sm shadow-sm"
                 placeholder="e.g. 4827"
               />
